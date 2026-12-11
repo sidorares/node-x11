@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.4.1](https://github.com/sidorares/node-x11/compare/v4.4.0...v4.4.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **xserver:** a gradient's stop colours are straight, as pixman reads them ([#322](https://github.com/sidorares/node-x11/issues/322)) ([3aa6439](https://github.com/sidorares/node-x11/commit/3aa6439c582d315a6b247a3dcc6724b0895d1a03))
+
 ## [4.4.0](https://github.com/sidorares/node-x11/compare/v4.3.3...v4.4.0) (2026-11-09)
 
 
