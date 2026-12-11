@@ -337,6 +337,42 @@ describe('xserver: RENDER', () => {
                 done();
             });
         });
+
+        // A stop's colour is straight, as X.org hands it to pixman: read as
+        // premultiplied, half-alpha red came out at half its brightness on
+        // every real server. Values checked against Xvfb (pixman).
+        it('a gradient takes its stop colours straight', (t, done) => {
+            const { pixmap, pic } = mkCanvas();
+            const grad = X.AllocID();
+            render.LinearGradient(grad, [0, 0], [W, 0],
+                [[0, [1, 0, 0, 0.5]], [1, [1, 0, 0, 0.5]]]);
+            render.Composite(render.PictOp.Over, grad, 0, pic, 0, 0, 0, 0, 0, 0, W, H);
+            readBack(pixmap, data => {
+                // half-alpha red over black
+                const v = px(data, 8, 8);
+                approx(red(v), 128, 2, 'red');
+                approx(green(v), 0, 2, 'green');
+                approx(blue(v), 0, 2, 'blue');
+                done();
+            });
+        });
+
+        it('a gradient interpolates its stops straight', (t, done) => {
+            const { pixmap, pic } = mkCanvas();
+            const grad = X.AllocID();
+            render.LinearGradient(grad, [0, 0], [W, 0],
+                [[0, [1, 0, 0, 1]], [1, [0, 0, 1, 0]]]);
+            render.Composite(render.PictOp.Src, grad, 0, pic, 0, 0, 0, 0, 0, 0, W, H);
+            readBack(pixmap, data => {
+                // half way: straight (0.5, 0, 0.5) at alpha 0.5, which is
+                // what canvas does too, and why a stop of no alpha fades
+                // through its own colour; Xvfb draws red 56, blue 64
+                const v = px(data, 8, 8);
+                approx(red(v), 60, 8, 'red');
+                approx(blue(v), 60, 8, 'blue');
+                done();
+            });
+        });
     });
 
     describe('geometry', () => {
