@@ -67,3 +67,35 @@ jobs:
       - run: npm ci
       - name: Run tests under Xvfb
         run: xvfb-run -a -s "-screen 0 1280x1024x24 -nolisten tcp +iglx" npm test
+
+  # The oldest Node `engines` admits, held to less than the suites: it installs,
+  # and a client connects to the in-process X server.
+  smoke:
+    name: smoke (20)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Connect to the in-process X server
+        run: |
+          node -e "
+            const x11 = require('./lib');
+            const xserver = require('./lib/xserver');
+            const server = xserver.createServer({ width: 64, height: 64 });
+            const [near, far] = xserver.createStreamPair();
+            server.addClientStream(near);
+            const timer = setTimeout(() => { console.error('no reply'); process.exit(1); }, 10000);
+            x11.createClient({ stream: far }, (err, display) => {
+              if (err) throw err;
+              display.client.InternAtom(false, 'SMOKE', (err, atom) => {
+                if (err || !(atom > 0)) throw err || new Error('no atom');
+                clearTimeout(timer);
+                display.client.terminate();
+                console.log('smoke on ' + process.version);
+              });
+            });
+          "

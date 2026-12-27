@@ -44,7 +44,7 @@
     "Changelog.md"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=20.19"
   },
   "devDependencies": {
     "bunny": "^1.0.1",
