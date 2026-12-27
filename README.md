@@ -32,7 +32,7 @@ uniquely, descriptors can also be *received*: see
 
     npm install x11
 
-Requires Node.js 18 or later, or Bun.
+Requires Node.js 20.19 or later, or Bun.
 
 Windows: run an X server such as [VcXsrv](https://sourceforge.net/projects/vcxsrv/),
 [Xming](http://www.straightrunning.com/XmingNotes/) or [Cygwin/X](https://x.cygwin.com/).
