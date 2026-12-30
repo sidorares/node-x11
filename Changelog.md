@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.5.0](https://github.com/sidorares/node-x11/compare/v4.4.1...v4.5.0) (2026-12-27)
+
+
+### Features
+
+* require Node 20.19 ([#324](https://github.com/sidorares/node-x11/issues/324)) ([b49543a](https://github.com/sidorares/node-x11/commit/b49543a79ef2e4184d7f5bd116cece7eeb8723fb))
+
 ## [4.4.1](https://github.com/sidorares/node-x11/compare/v4.4.0...v4.4.1) (2026-12-11)
 
 
