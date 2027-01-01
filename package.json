@@ -49,7 +49,7 @@
   "devDependencies": {
     "bunny": "^1.0.1",
     "eslint": "^10.7.0",
-    "sax": "^1.2.4",
+    "sax": "^2.0.1",
     "teapot": "^1.0.0"
   },
   "scripts": {
